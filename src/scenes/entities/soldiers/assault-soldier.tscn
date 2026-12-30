@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bo1oiwracluf"]
+
+[ext_resource type="Texture2D" uid="uid://d4ke852qd3w61" path="res://src/assets/sprites/Soldiers/Assault-Class.png" id="1_edjsm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_004d8"]
+atlas = ExtResource("1_edjsm")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bp718"]
+atlas = ExtResource("1_edjsm")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2yfux"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_004d8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bp718")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 4.0
+}]
+
+[node name="assault_soldier" type="Node2D" unique_id=753412566]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1436300053]
+sprite_frames = SubResource("SpriteFrames_2yfux")
+frame_progress = 0.95319355

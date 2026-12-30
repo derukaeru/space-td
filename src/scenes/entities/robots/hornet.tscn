@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://cbqxnwe8mhea0"]
+
+[ext_resource type="Texture2D" uid="uid://f8kvt2x5o0mx" path="res://src/assets/sprites/Robots/Hornet.png" id="1_y21qb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hxwbn"]
+atlas = ExtResource("1_y21qb")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r23fe"]
+atlas = ExtResource("1_y21qb")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jt5hk"]
+atlas = ExtResource("1_y21qb")
+region = Rect2(48, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5bach"]
+atlas = ExtResource("1_y21qb")
+region = Rect2(72, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hnk58"]
+atlas = ExtResource("1_y21qb")
+region = Rect2(96, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rqal5"]
+atlas = ExtResource("1_y21qb")
+region = Rect2(120, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_py8i3"]
+atlas = ExtResource("1_y21qb")
+region = Rect2(144, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h5v4x"]
+atlas = ExtResource("1_y21qb")
+region = Rect2(168, 0, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2yfux"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hxwbn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r23fe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jt5hk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5bach")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hnk58")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rqal5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_py8i3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h5v4x")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="hornet" type="Node2D" unique_id=2002675290]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2132307027]
+sprite_frames = SubResource("SpriteFrames_2yfux")
+frame_progress = 0.60953856
