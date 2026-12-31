@@ -1,0 +1,181 @@
+[gd_scene format=3 uid="uid://ctyipfyp0mgbf"]
+
+[ext_resource type="Texture2D" uid="uid://61pi7myf3pb" path="res://src/assets/sprites/Soldiers/SquadLeader.png" id="1_udjie"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xkro5"]
+atlas = ExtResource("1_udjie")
+region = Rect2(0, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vnbl0"]
+atlas = ExtResource("1_udjie")
+region = Rect2(16, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xj1lj"]
+atlas = ExtResource("1_udjie")
+region = Rect2(0, 80, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hlqx5"]
+atlas = ExtResource("1_udjie")
+region = Rect2(16, 80, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ybp87"]
+atlas = ExtResource("1_udjie")
+region = Rect2(32, 80, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gpmb1"]
+atlas = ExtResource("1_udjie")
+region = Rect2(48, 80, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bobl0"]
+atlas = ExtResource("1_udjie")
+region = Rect2(64, 80, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pidux"]
+atlas = ExtResource("1_udjie")
+region = Rect2(0, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yvtbw"]
+atlas = ExtResource("1_udjie")
+region = Rect2(16, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_81spw"]
+atlas = ExtResource("1_udjie")
+region = Rect2(0, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a3ia0"]
+atlas = ExtResource("1_udjie")
+region = Rect2(16, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_15sms"]
+atlas = ExtResource("1_udjie")
+region = Rect2(32, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ilr0p"]
+atlas = ExtResource("1_udjie")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sch4m"]
+atlas = ExtResource("1_udjie")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n6rku"]
+atlas = ExtResource("1_udjie")
+region = Rect2(0, 96, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6mqq2"]
+atlas = ExtResource("1_udjie")
+region = Rect2(16, 96, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7mkcx"]
+atlas = ExtResource("1_udjie")
+region = Rect2(32, 96, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ssfyu"]
+atlas = ExtResource("1_udjie")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o1nea"]
+atlas = ExtResource("1_udjie")
+region = Rect2(16, 16, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2yfux"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xkro5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vnbl0")
+}],
+"loop": 1,
+"name": &"crawl",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xj1lj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hlqx5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ybp87")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gpmb1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bobl0")
+}],
+"loop": 0,
+"name": &"dead",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pidux")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yvtbw")
+}],
+"loop": 1,
+"name": &"fire",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_81spw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a3ia0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_15sms")
+}],
+"loop": 1,
+"name": &"hit",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ilr0p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sch4m")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n6rku")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6mqq2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7mkcx")
+}],
+"loop": 1,
+"name": &"throw",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ssfyu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o1nea")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[node name="squad_leader" type="Node2D" unique_id=747660160]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1374344553]
+sprite_frames = SubResource("SpriteFrames_2yfux")
+animation = &"throw"
+autoplay = "idle"

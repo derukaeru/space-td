@@ -1,0 +1,136 @@
+[gd_scene format=3 uid="uid://c7onbcdwlr6qo"]
+
+[ext_resource type="Texture2D" uid="uid://di7rraym7uk3e" path="res://src/assets/sprites/Robots/Scarab.png" id="1_nmliw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ln82f"]
+atlas = ExtResource("1_nmliw")
+region = Rect2(0, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nmliw"]
+atlas = ExtResource("1_nmliw")
+region = Rect2(0, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_udmsw"]
+atlas = ExtResource("1_nmliw")
+region = Rect2(16, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q8mf6"]
+atlas = ExtResource("1_nmliw")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qtu5b"]
+atlas = ExtResource("1_nmliw")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e5hpy"]
+atlas = ExtResource("1_nmliw")
+region = Rect2(0, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vb3f3"]
+atlas = ExtResource("1_nmliw")
+region = Rect2(16, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bffaf"]
+atlas = ExtResource("1_nmliw")
+region = Rect2(32, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4svca"]
+atlas = ExtResource("1_nmliw")
+region = Rect2(48, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_neag2"]
+atlas = ExtResource("1_nmliw")
+region = Rect2(64, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kbp5y"]
+atlas = ExtResource("1_nmliw")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ofdtl"]
+atlas = ExtResource("1_nmliw")
+region = Rect2(16, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_62n4o"]
+atlas = ExtResource("1_nmliw")
+region = Rect2(32, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y3w8t"]
+atlas = ExtResource("1_nmliw")
+region = Rect2(48, 16, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2yfux"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ln82f")
+}],
+"loop": 1,
+"name": &"dead",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nmliw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_udmsw")
+}],
+"loop": 1,
+"name": &"fire",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q8mf6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qtu5b")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e5hpy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vb3f3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bffaf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4svca")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_neag2")
+}],
+"loop": 1,
+"name": &"melee",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kbp5y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ofdtl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_62n4o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y3w8t")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[node name="scarab" type="Node2D" unique_id=647703423]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=843657016]
+sprite_frames = SubResource("SpriteFrames_2yfux")
+animation = &"dead"
+autoplay = "idle"

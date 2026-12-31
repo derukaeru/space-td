@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://cwvgfhtyvoxwu"]
+
+[ext_resource type="Texture2D" uid="uid://cbbox7kw8o348" path="res://src/assets/sprites/Robots/Wasp.png" id="1_42ns2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qf721"]
+atlas = ExtResource("1_42ns2")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xnil3"]
+atlas = ExtResource("1_42ns2")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bwp86"]
+atlas = ExtResource("1_42ns2")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y5c1m"]
+atlas = ExtResource("1_42ns2")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ybdre"]
+atlas = ExtResource("1_42ns2")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w2d3x"]
+atlas = ExtResource("1_42ns2")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dsxb2"]
+atlas = ExtResource("1_42ns2")
+region = Rect2(96, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ful2x"]
+atlas = ExtResource("1_42ns2")
+region = Rect2(112, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2yfux"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qf721")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xnil3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bwp86")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y5c1m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ybdre")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w2d3x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dsxb2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ful2x")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[node name="wasp" type="Node2D" unique_id=2045968079]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=178741781]
+sprite_frames = SubResource("SpriteFrames_2yfux")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.015027219

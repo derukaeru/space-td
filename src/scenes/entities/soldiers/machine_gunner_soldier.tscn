@@ -1,0 +1,181 @@
+[gd_scene format=3 uid="uid://brquljqio05ox"]
+
+[ext_resource type="Texture2D" uid="uid://cpxkwx4ggpo7t" path="res://src/assets/sprites/Soldiers/MachineGunner-Class.png" id="1_mx38e"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iarmd"]
+atlas = ExtResource("1_mx38e")
+region = Rect2(0, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wfkce"]
+atlas = ExtResource("1_mx38e")
+region = Rect2(16, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mx38e"]
+atlas = ExtResource("1_mx38e")
+region = Rect2(0, 80, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o0uis"]
+atlas = ExtResource("1_mx38e")
+region = Rect2(16, 80, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tv8th"]
+atlas = ExtResource("1_mx38e")
+region = Rect2(32, 80, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5me57"]
+atlas = ExtResource("1_mx38e")
+region = Rect2(48, 80, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_krv1t"]
+atlas = ExtResource("1_mx38e")
+region = Rect2(64, 80, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e4q01"]
+atlas = ExtResource("1_mx38e")
+region = Rect2(0, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q7tit"]
+atlas = ExtResource("1_mx38e")
+region = Rect2(16, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_flgk7"]
+atlas = ExtResource("1_mx38e")
+region = Rect2(0, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qaeg3"]
+atlas = ExtResource("1_mx38e")
+region = Rect2(16, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dudre"]
+atlas = ExtResource("1_mx38e")
+region = Rect2(32, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jl1t7"]
+atlas = ExtResource("1_mx38e")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7nc2k"]
+atlas = ExtResource("1_mx38e")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_78gqg"]
+atlas = ExtResource("1_mx38e")
+region = Rect2(0, 96, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wn5kp"]
+atlas = ExtResource("1_mx38e")
+region = Rect2(16, 96, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2ug48"]
+atlas = ExtResource("1_mx38e")
+region = Rect2(32, 96, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jyfbw"]
+atlas = ExtResource("1_mx38e")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ipp8c"]
+atlas = ExtResource("1_mx38e")
+region = Rect2(16, 16, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2yfux"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iarmd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wfkce")
+}],
+"loop": 1,
+"name": &"crawl",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mx38e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o0uis")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tv8th")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5me57")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_krv1t")
+}],
+"loop": 0,
+"name": &"dead",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e4q01")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q7tit")
+}],
+"loop": 1,
+"name": &"fire",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_flgk7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qaeg3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dudre")
+}],
+"loop": 1,
+"name": &"hit",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jl1t7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7nc2k")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_78gqg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wn5kp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2ug48")
+}],
+"loop": 1,
+"name": &"throw",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jyfbw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ipp8c")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[node name="machine_gunner_soldier" type="Node2D" unique_id=142653185]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1682249432]
+sprite_frames = SubResource("SpriteFrames_2yfux")
+animation = &"dead"
+autoplay = "idle"
