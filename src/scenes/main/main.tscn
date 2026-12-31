@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bo1oiwracluf" path="res://src/scenes/entities/soldiers/assault_soldier.tscn" id="3_45uaa"]
 [ext_resource type="PackedScene" uid="uid://cbqxnwe8mhea0" path="res://src/scenes/entities/robots/hornet.tscn" id="4_vw57g"]
 [ext_resource type="PackedScene" uid="uid://br72g4rb4ldfv" path="res://src/scenes/menu/ui.tscn" id="5_fub2y"]
+[ext_resource type="Texture2D" uid="uid://cjudtssynpqk0" path="res://src/assets/sprites/Obstacles and Objects/obstacles-and-objects.png" id="6_3q0a4"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_45uaa"]
 texture = ExtResource("2_4rfip")
@@ -238,6 +239,9 @@ texture = ExtResource("2_4rfip")
 [sub_resource type="TileSet" id="TileSet_2yfux"]
 sources/0 = SubResource("TileSetAtlasSource_45uaa")
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3q0a4"]
+size = Vector2(22, 16)
+
 [node name="main" type="Node2D" unique_id=1161887848]
 script = ExtResource("1_hsw67")
 
@@ -256,3 +260,14 @@ position = Vector2(147, 107)
 position = Vector2(303, 123)
 
 [node name="ui" parent="." unique_id=1288123487 instance=ExtResource("5_fub2y")]
+
+[node name="core" type="Area2D" parent="." unique_id=1060478549]
+position = Vector2(168, 120)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="core" unique_id=465750673]
+shape = SubResource("RectangleShape2D_3q0a4")
+
+[node name="Sprite2D" type="Sprite2D" parent="core" unique_id=809390632]
+texture = ExtResource("6_3q0a4")
+region_enabled = true
+region_rect = Rect2(32, 128, 32, 32)

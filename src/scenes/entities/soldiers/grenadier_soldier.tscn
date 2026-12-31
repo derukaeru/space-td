@@ -177,5 +177,5 @@ animations = [{
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=812406837]
 sprite_frames = SubResource("SpriteFrames_2yfux")
-animation = &"dead"
+animation = &"idle"
 autoplay = "idle"

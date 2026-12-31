@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://bxi8udbqbadrg"]
+
+[ext_resource type="Script" uid="uid://jwf8x1c51q5v" path="res://src/scenes/objects/grenade.gd" id="1_criw8"]
+[ext_resource type="Texture2D" uid="uid://c6lhva45b20tr" path="res://src/assets/sprites/Projectiles/Grenade.png" id="1_oab0x"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2yfux"]
+radius = 3.1622777
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_criw8"]
+atlas = ExtResource("1_oab0x")
+region = Rect2(0, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_12xna"]
+atlas = ExtResource("1_oab0x")
+region = Rect2(8, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s7qp8"]
+atlas = ExtResource("1_oab0x")
+region = Rect2(16, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_em2ja"]
+atlas = ExtResource("1_oab0x")
+region = Rect2(24, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0m1jp"]
+atlas = ExtResource("1_oab0x")
+region = Rect2(32, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hpu57"]
+atlas = ExtResource("1_oab0x")
+region = Rect2(40, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bgsqf"]
+atlas = ExtResource("1_oab0x")
+region = Rect2(48, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0jd1u"]
+atlas = ExtResource("1_oab0x")
+region = Rect2(56, 0, 8, 8)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2yfux"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_criw8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_12xna")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s7qp8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_em2ja")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0m1jp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hpu57")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bgsqf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0jd1u")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="grenade" type="Area2D" unique_id=1240074061]
+script = ExtResource("1_criw8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=151900624]
+shape = SubResource("CircleShape2D_2yfux")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1597448778]
+sprite_frames = SubResource("SpriteFrames_2yfux")
+autoplay = "default"
+frame_progress = 0.16454318

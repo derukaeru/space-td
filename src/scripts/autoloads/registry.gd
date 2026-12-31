@@ -9,7 +9,10 @@ var UID: Dictionary = {
 	"grenadier": "uid://dx057rucgs3a8",
 	"machine_gunner": "uid://brquljqio05ox",
 	"sniper": "uid://2gqf1h4bovys",
-	"squad_leader": "uid://ctyipfyp0mgbf"
+	"squad_leader": "uid://ctyipfyp0mgbf",
+	
+	"bullet": "uid://ci4fryoq33fso",
+	"grenade": "uid://bxi8udbqbadrg",
 }
 
 var cursors: Dictionary = {

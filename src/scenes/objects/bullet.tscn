@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://ci4fryoq33fso"]
+
+[ext_resource type="Texture2D" uid="uid://cq4sxevbf2lmj" path="res://src/assets/sprites/Projectiles/bullets+plasma.png" id="1_2aiio"]
+[ext_resource type="Script" uid="uid://bpw2ti48yq0dj" path="res://src/scenes/objects/bullet.gd" id="1_sipcp"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2yfux"]
+radius = 3.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sipcp"]
+atlas = ExtResource("1_2aiio")
+region = Rect2(0, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1168h"]
+atlas = ExtResource("1_2aiio")
+region = Rect2(8, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eanqb"]
+atlas = ExtResource("1_2aiio")
+region = Rect2(16, 0, 8, 8)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2yfux"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sipcp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1168h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eanqb")
+}],
+"loop": 2,
+"name": &"default",
+"speed": 7.0
+}]
+
+[node name="bullet" type="Area2D" unique_id=2086650729]
+script = ExtResource("1_sipcp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1242366859]
+shape = SubResource("CircleShape2D_2yfux")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1155634821]
+sprite_frames = SubResource("SpriteFrames_2yfux")
+autoplay = "default"
+frame_progress = 0.57020843

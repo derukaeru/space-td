@@ -1,9 +1,17 @@
 [gd_scene format=3 uid="uid://br72g4rb4ldfv"]
 
 [ext_resource type="Script" uid="uid://bq1n5t6gwl0do" path="res://src/scenes/menu/ui.gd" id="1_wpnud"]
+[ext_resource type="Texture2D" uid="uid://dj4jx4gpgu8xa" path="res://src/assets/sprites/UI/hotbar/assault_icon.png" id="2_1pr1v"]
 [ext_resource type="Texture2D" uid="uid://bgh5op5wjpkgv" path="res://src/assets/sprites/UI/placing-cursor.png" id="2_atyx7"]
 [ext_resource type="Texture2D" uid="uid://djxxjohrigg35" path="res://src/assets/sprites/UI/pointer.png" id="2_komq3"]
+[ext_resource type="Texture2D" uid="uid://bw4ccl26uxa31" path="res://src/assets/sprites/UI/hotbar/grenadier_icon.png" id="3_0btli"]
 [ext_resource type="Texture2D" uid="uid://cj7onb7s4gomv" path="res://src/assets/sprites/UI/placing-cursor-wrong.png" id="3_e0xvt"]
+[ext_resource type="Texture2D" uid="uid://dy3i72kh0lqkg" path="res://src/assets/sprites/UI/hotbar/squad_leader_icon.png" id="4_cmgn6"]
+[ext_resource type="Texture2D" uid="uid://sojnxnqt1s3t" path="res://src/assets/sprites/UI/hotbar/sniper_icon.png" id="5_6a2fg"]
+[ext_resource type="Texture2D" uid="uid://gmyld4uihyri" path="res://src/assets/sprites/UI/hotbar/machine_gunner_icon.png" id="6_q5owr"]
+[ext_resource type="Texture2D" uid="uid://bedh5bwr3p55g" path="res://src/assets/sprites/UI/hotbar/selection_icon.png" id="7_01ose"]
+[ext_resource type="Texture2D" uid="uid://d07wjdn0dum0b" path="res://src/assets/sprites/UI/icon-set.png" id="11_4lf1x"]
+[ext_resource type="PackedScene" uid="uid://7jemke30bxqq" path="res://src/scenes/menu/pause_screen.tscn" id="12_tcc8s"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_e0xvt"]
 atlas = ExtResource("2_atyx7")
@@ -46,38 +54,58 @@ animations = [{
 "speed": 2.0
 }]
 
+[sub_resource type="LabelSettings" id="LabelSettings_mwj2b"]
+
 [node name="ui" type="CanvasLayer" unique_id=1288123487]
 script = ExtResource("1_wpnud")
 
-[node name="hotbar" type="HBoxContainer" parent="." unique_id=330137331]
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -76.0
+[node name="hotbar" type="Panel" parent="." unique_id=228161036]
+offset_left = 160.0
 offset_top = 10.0
-offset_right = 77.0
-offset_bottom = 38.0
-grow_horizontal = 2
+offset_right = 336.0
+offset_bottom = 42.0
 
-[node name="assault_soldier" type="Button" parent="hotbar" unique_id=1285593139]
-layout_mode = 2
-size_flags_horizontal = 3
+[node name="assault" type="TextureButton" parent="hotbar" unique_id=832153333]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture_normal = ExtResource("2_1pr1v")
 
-[node name="grenadier_soldier" type="Button" parent="hotbar" unique_id=1147707783]
-layout_mode = 2
-size_flags_horizontal = 3
+[node name="grenadier" type="TextureButton" parent="hotbar" unique_id=1571713118]
+layout_mode = 0
+offset_left = 36.0
+offset_right = 68.0
+offset_bottom = 32.0
+texture_normal = ExtResource("3_0btli")
 
-[node name="squad_leader" type="Button" parent="hotbar" unique_id=573167240]
-layout_mode = 2
-size_flags_horizontal = 3
+[node name="squad_leader" type="TextureButton" parent="hotbar" unique_id=166762694]
+layout_mode = 0
+offset_left = 72.0
+offset_right = 104.0
+offset_bottom = 32.0
+texture_normal = ExtResource("4_cmgn6")
 
-[node name="sniper_soldier" type="Button" parent="hotbar" unique_id=1977439904]
-layout_mode = 2
-size_flags_horizontal = 3
+[node name="sniper" type="TextureButton" parent="hotbar" unique_id=2116533088]
+layout_mode = 0
+offset_left = 108.0
+offset_right = 140.0
+offset_bottom = 32.0
+texture_normal = ExtResource("5_6a2fg")
 
-[node name="machine_gunner" type="Button" parent="hotbar" unique_id=1499132875]
-layout_mode = 2
-size_flags_horizontal = 3
+[node name="machine_gunner" type="TextureButton" parent="hotbar" unique_id=1378029716]
+layout_mode = 0
+offset_left = 144.0
+offset_right = 176.0
+offset_bottom = 32.0
+texture_normal = ExtResource("6_q5owr")
+
+[node name="selection_icon" type="TextureRect" parent="hotbar" unique_id=789178668]
+visible = false
+layout_mode = 0
+offset_left = -71.0
+offset_right = -39.0
+offset_bottom = 32.0
+texture = ExtResource("7_01ose")
 
 [node name="placing_cursor" type="AnimatedSprite2D" parent="." unique_id=498783707]
 visible = false
@@ -90,18 +118,35 @@ z_index = 1
 texture = ExtResource("2_komq3")
 offset = Vector2(4, 4)
 
-[connection signal="mouse_entered" from="hotbar/assault_soldier" to="." method="hotbar_mouse_entered"]
-[connection signal="mouse_exited" from="hotbar/assault_soldier" to="." method="hotbar_mouse_exited"]
-[connection signal="pressed" from="hotbar/assault_soldier" to="." method="select_soldier" flags=18 binds= [0]]
-[connection signal="mouse_entered" from="hotbar/grenadier_soldier" to="." method="hotbar_mouse_entered"]
-[connection signal="mouse_exited" from="hotbar/grenadier_soldier" to="." method="hotbar_mouse_exited"]
-[connection signal="pressed" from="hotbar/grenadier_soldier" to="." method="select_soldier" flags=18 binds= [1]]
+[node name="energy_icon" type="Sprite2D" parent="." unique_id=2041601394]
+position = Vector2(13, 13)
+texture = ExtResource("11_4lf1x")
+region_enabled = true
+region_rect = Rect2(32, 16, 16, 16)
+
+[node name="energy_label" type="Label" parent="." unique_id=1086226236]
+offset_left = 22.0
+offset_top = 6.0
+offset_right = 72.0
+offset_bottom = 22.0
+text = "0000"
+label_settings = SubResource("LabelSettings_mwj2b")
+
+[node name="pause_screen" parent="." unique_id=2145161773 instance=ExtResource("12_tcc8s")]
+visible = false
+
+[connection signal="mouse_entered" from="hotbar/assault" to="." method="hotbar_mouse_entered"]
+[connection signal="mouse_exited" from="hotbar/assault" to="." method="hotbar_mouse_exited"]
+[connection signal="pressed" from="hotbar/assault" to="." method="select_soldier" flags=18 binds= [0]]
+[connection signal="mouse_entered" from="hotbar/grenadier" to="." method="hotbar_mouse_entered"]
+[connection signal="mouse_exited" from="hotbar/grenadier" to="." method="hotbar_mouse_exited"]
+[connection signal="pressed" from="hotbar/grenadier" to="." method="select_soldier" flags=18 binds= [1]]
 [connection signal="mouse_entered" from="hotbar/squad_leader" to="." method="hotbar_mouse_entered"]
 [connection signal="mouse_exited" from="hotbar/squad_leader" to="." method="hotbar_mouse_exited"]
 [connection signal="pressed" from="hotbar/squad_leader" to="." method="select_soldier" flags=18 binds= [2]]
-[connection signal="mouse_entered" from="hotbar/sniper_soldier" to="." method="hotbar_mouse_entered"]
-[connection signal="mouse_exited" from="hotbar/sniper_soldier" to="." method="hotbar_mouse_exited"]
-[connection signal="pressed" from="hotbar/sniper_soldier" to="." method="select_soldier" flags=18 binds= [3]]
+[connection signal="mouse_entered" from="hotbar/sniper" to="." method="hotbar_mouse_entered"]
+[connection signal="mouse_exited" from="hotbar/sniper" to="." method="hotbar_mouse_exited"]
+[connection signal="pressed" from="hotbar/sniper" to="." method="select_soldier" flags=18 binds= [3]]
 [connection signal="mouse_entered" from="hotbar/machine_gunner" to="." method="hotbar_mouse_entered"]
 [connection signal="mouse_exited" from="hotbar/machine_gunner" to="." method="hotbar_mouse_exited"]
 [connection signal="pressed" from="hotbar/machine_gunner" to="." method="select_soldier" flags=18 binds= [4]]

@@ -5,6 +5,8 @@ extends Node2D
 @onready var soldiers_container: Node2D = $soldiers
 @onready var robots_container: Node2D = $robots
 
+var energy: int = 100
+
 enum soldiers {
 	assault,
 	grenadier,
@@ -27,6 +29,7 @@ func _start() -> void:
 	
 func _ready() -> void:
 	ui.soldier_selected.connect(soldier_selected)
+	ui.change_energy(energy)
 
 func _process(_delta: float) -> void:
 	pass
@@ -63,4 +66,4 @@ func add_soldier() -> void:
 
 func toggle_placing_mode(a: bool = true) -> void:
 	is_placing = a
-	ui.is_placing = a
+	ui.toggle_placing_mode(a)

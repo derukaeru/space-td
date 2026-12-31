@@ -1,7 +1,12 @@
 class_name UI extends CanvasLayer
 
+@onready var pause_screen: PauseScreen = $pause_screen
+
 @onready var cursor: Sprite2D = $cursor
 @onready var placing_cursor: AnimatedSprite2D = $placing_cursor
+@onready var selection_icon: TextureRect = $hotbar/selection_icon
+
+@onready var energy_label: Label = $energy_label
 
 signal soldier_selected(index: int)
 var is_placing: bool = false
@@ -23,6 +28,9 @@ func _input(event: InputEvent) -> void:
 		var position: Vector2 = event.position
 		cursor.position = position
 		placing_cursor.position = position
+	
+	if Input.is_action_pressed("ui_cancel"):
+		pass
 
 func change_cursor(to_cur: cursors) -> void:
 	current_cursor = to_cur
@@ -34,8 +42,10 @@ func change_cursor(to_cur: cursors) -> void:
 		placing_cursor.hide()
 		cursor.show()
 	
-func select_soldier(_button: Node, index: int) -> void:
+func select_soldier(button: TextureButton, index: int) -> void:
 	soldier_selected.emit(index)
+	selection_icon.position = button.position
+	selection_icon.show()
 
 func hotbar_mouse_entered() -> void:
 	change_cursor(cursors.hand_pointer)
@@ -45,3 +55,11 @@ func hotbar_mouse_exited() -> void:
 		change_cursor(cursors.pointer)
 	else:
 		change_cursor(cursors.placing)
+
+func toggle_placing_mode(mode: bool = true) -> void:
+	is_placing = mode
+	if not is_placing:
+		selection_icon.hide()
+
+func change_energy(amt: int) -> void:
+	energy_label.text = str(amt)
