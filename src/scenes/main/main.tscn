@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://b3t4bxb7rdj5" path="res://src/assets/sprites/Tileset/tileset_arranged.png" id="2_4rfip"]
 [ext_resource type="PackedScene" uid="uid://bo1oiwracluf" path="res://src/scenes/entities/soldiers/assault_soldier.tscn" id="3_45uaa"]
 [ext_resource type="PackedScene" uid="uid://cbqxnwe8mhea0" path="res://src/scenes/entities/robots/hornet.tscn" id="4_vw57g"]
+[ext_resource type="PackedScene" uid="uid://br72g4rb4ldfv" path="res://src/scenes/menu/ui.tscn" id="5_fub2y"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_45uaa"]
 texture = ExtResource("2_4rfip")
@@ -253,3 +254,5 @@ position = Vector2(147, 107)
 
 [node name="hornet" parent="robots" unique_id=2002675290 instance=ExtResource("4_vw57g")]
 position = Vector2(303, 123)
+
+[node name="ui" parent="." unique_id=1288123487 instance=ExtResource("5_fub2y")]

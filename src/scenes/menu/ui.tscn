@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://br72g4rb4ldfv"]
+
+[ext_resource type="Script" uid="uid://bq1n5t6gwl0do" path="res://src/scenes/menu/ui.gd" id="1_wpnud"]
+[ext_resource type="Texture2D" uid="uid://bgh5op5wjpkgv" path="res://src/assets/sprites/UI/placing-cursor.png" id="2_atyx7"]
+[ext_resource type="Texture2D" uid="uid://djxxjohrigg35" path="res://src/assets/sprites/UI/pointer.png" id="2_komq3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e0xvt"]
+atlas = ExtResource("2_atyx7")
+region = Rect2(0, 0, 20, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1pr1v"]
+atlas = ExtResource("2_atyx7")
+region = Rect2(20, 0, 20, 20)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2yfux"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e0xvt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1pr1v")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 2.0
+}]
+
+[node name="ui" type="CanvasLayer" unique_id=1288123487]
+script = ExtResource("1_wpnud")
+
+[node name="placing_cursor" type="AnimatedSprite2D" parent="." unique_id=498783707]
+visible = false
+sprite_frames = SubResource("SpriteFrames_2yfux")
+autoplay = "default"
+frame_progress = 0.308128
+
+[node name="cursor" type="Sprite2D" parent="." unique_id=1169192854]
+texture = ExtResource("2_komq3")
+offset = Vector2(4, 4)
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=129581480]
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -108.0
+offset_top = 13.0
+offset_right = 108.0
+offset_bottom = 22.0
+grow_horizontal = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+show_percentage = false
