@@ -4,6 +4,12 @@ var UID: Dictionary = {
 	"loading_screen": "uid://tetiuyj7kfoe",
 	"title_screen": "uid://dix67ojrdr6ht",
 	"main": "uid://dihbh7rci2b6i",
+	
+	"assault": "uid://bo1oiwracluf",
+	"grenadier": "uid://dx057rucgs3a8",
+	"machine_gunner": "uid://brquljqio05ox",
+	"sniper": "uid://2gqf1h4bovys",
+	"squad_leader": "uid://ctyipfyp0mgbf"
 }
 
 var cursors: Dictionary = {
