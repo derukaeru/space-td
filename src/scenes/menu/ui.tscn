@@ -12,6 +12,9 @@
 [ext_resource type="Texture2D" uid="uid://bedh5bwr3p55g" path="res://src/assets/sprites/UI/hotbar/selection_icon.png" id="7_01ose"]
 [ext_resource type="Texture2D" uid="uid://d07wjdn0dum0b" path="res://src/assets/sprites/UI/icon-set.png" id="11_4lf1x"]
 [ext_resource type="PackedScene" uid="uid://7jemke30bxqq" path="res://src/scenes/menu/pause_screen.tscn" id="12_tcc8s"]
+[ext_resource type="Script" uid="uid://boalwcox5mpan" path="res://src/scenes/menu/cursor.gd" id="13_a1n6i"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_mwj2b"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_e0xvt"]
 atlas = ExtResource("2_atyx7")
@@ -53,8 +56,6 @@ animations = [{
 "name": &"wrong",
 "speed": 2.0
 }]
-
-[sub_resource type="LabelSettings" id="LabelSettings_mwj2b"]
 
 [node name="ui" type="CanvasLayer" unique_id=1288123487]
 script = ExtResource("1_wpnud")
@@ -107,17 +108,6 @@ offset_right = -39.0
 offset_bottom = 32.0
 texture = ExtResource("7_01ose")
 
-[node name="placing_cursor" type="AnimatedSprite2D" parent="." unique_id=498783707]
-visible = false
-z_index = 1
-sprite_frames = SubResource("SpriteFrames_2yfux")
-autoplay = "default"
-
-[node name="cursor" type="Sprite2D" parent="." unique_id=1169192854]
-z_index = 1
-texture = ExtResource("2_komq3")
-offset = Vector2(4, 4)
-
 [node name="energy_icon" type="Sprite2D" parent="." unique_id=2041601394]
 position = Vector2(13, 13)
 texture = ExtResource("11_4lf1x")
@@ -134,6 +124,19 @@ label_settings = SubResource("LabelSettings_mwj2b")
 
 [node name="pause_screen" parent="." unique_id=2145161773 instance=ExtResource("12_tcc8s")]
 visible = false
+
+[node name="placing_cursor" type="AnimatedSprite2D" parent="." unique_id=498783707]
+visible = false
+z_index = 1
+sprite_frames = SubResource("SpriteFrames_2yfux")
+autoplay = "default"
+
+[node name="cursor" type="Sprite2D" parent="." unique_id=1169192854]
+process_mode = 3
+z_index = 1
+texture = ExtResource("2_komq3")
+offset = Vector2(4, 4)
+script = ExtResource("13_a1n6i")
 
 [connection signal="mouse_entered" from="hotbar/assault" to="." method="hotbar_mouse_entered"]
 [connection signal="mouse_exited" from="hotbar/assault" to="." method="hotbar_mouse_exited"]

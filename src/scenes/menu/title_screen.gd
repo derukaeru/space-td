@@ -1,6 +1,7 @@
 extends Control
 
 @onready var menu_buttons: Control = $menu_buttons
+@onready var cursor: Sprite2D = $cursor
 
 func _on_start_pressed() -> void:
 	SceneChanger.change_scene("main")

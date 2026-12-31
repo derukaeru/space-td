@@ -24,13 +24,17 @@ func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 
 func _input(event: InputEvent) -> void:
-	if event is InputEventMouseMotion:
-		var position: Vector2 = event.position
-		cursor.position = position
-		placing_cursor.position = position
+	if event is InputEventMouseMotion and is_placing:
+		var pos: Vector2 = event.position
+		placing_cursor.position = pos
 	
 	if Input.is_action_pressed("ui_cancel"):
-		pass
+		if get_tree().paused:
+			pause_screen.close()
+			get_tree().paused = false
+		else:
+			get_tree().paused = true
+			pause_screen.open()
 
 func change_cursor(to_cur: cursors) -> void:
 	current_cursor = to_cur

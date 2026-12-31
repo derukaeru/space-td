@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://dix67ojrdr6ht"]
 
 [ext_resource type="Script" uid="uid://cmw0sg2dd1o71" path="res://src/scenes/menu/title_screen.gd" id="1_4v2w5"]
+[ext_resource type="Texture2D" uid="uid://djxxjohrigg35" path="res://src/assets/sprites/UI/pointer.png" id="2_4v2w5"]
+[ext_resource type="Script" uid="uid://boalwcox5mpan" path="res://src/scenes/menu/cursor.gd" id="3_g66e4"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fbi7p"]
 
@@ -100,6 +102,13 @@ offset_bottom = 210.0
 scale = Vector2(0.23, 0.23)
 text = "space-td"
 label_settings = SubResource("LabelSettings_2yfux")
+
+[node name="cursor" type="Sprite2D" parent="." unique_id=1965677755]
+process_mode = 3
+z_index = 1
+texture = ExtResource("2_4v2w5")
+offset = Vector2(4, 4)
+script = ExtResource("3_g66e4")
 
 [connection signal="mouse_entered" from="menu_buttons/start" to="." method="button_hover"]
 [connection signal="pressed" from="menu_buttons/start" to="." method="_on_start_pressed"]
