@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://cbqxnwe8mhea0"]
 
+[ext_resource type="Script" uid="uid://doy6djl1mkqw4" path="res://src/scenes/entities/robots/hornet.gd" id="1_hxwbn"]
 [ext_resource type="Texture2D" uid="uid://f8kvt2x5o0mx" path="res://src/assets/sprites/Robots/Hornet.png" id="1_y21qb"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hxwbn"]
@@ -67,7 +68,8 @@ animations = [{
 }]
 
 [node name="hornet" type="Node2D" unique_id=2002675290]
+script = ExtResource("1_hxwbn")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2132307027]
 sprite_frames = SubResource("SpriteFrames_2yfux")
-frame_progress = 0.60953856
+frame_progress = 0.827946
