@@ -13,6 +13,8 @@
 [ext_resource type="Texture2D" uid="uid://d07wjdn0dum0b" path="res://src/assets/sprites/UI/icon-set.png" id="11_4lf1x"]
 [ext_resource type="PackedScene" uid="uid://7jemke30bxqq" path="res://src/scenes/menu/pause_screen.tscn" id="12_tcc8s"]
 [ext_resource type="Script" uid="uid://boalwcox5mpan" path="res://src/scenes/menu/cursor.gd" id="13_a1n6i"]
+[ext_resource type="Texture2D" uid="uid://dvcliaolnxbsv" path="res://src/assets/sprites/UI/right_mouse.png" id="14_ku1ku"]
+[ext_resource type="Texture2D" uid="uid://c8k3vagevyvua" path="res://src/assets/sprites/UI/left_mouse.png" id="15_k3jin"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_mwj2b"]
 outline_size = 4
@@ -58,6 +60,14 @@ animations = [{
 "name": &"wrong",
 "speed": 2.0
 }]
+
+[sub_resource type="LabelSettings" id="LabelSettings_t4a08"]
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2yfux"]
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
 
 [node name="ui" type="CanvasLayer" unique_id=1288123487]
 script = ExtResource("1_wpnud")
@@ -139,6 +149,30 @@ z_index = 1
 texture = ExtResource("2_komq3")
 offset = Vector2(4, 4)
 script = ExtResource("13_a1n6i")
+
+[node name="right_click_icon" type="Sprite2D" parent="." unique_id=1087176882]
+position = Vector2(301, 247)
+texture = ExtResource("14_ku1ku")
+
+[node name="Label" type="Label" parent="right_click_icon" unique_id=688172869]
+offset_left = 7.0
+offset_top = -9.0
+offset_right = 47.0
+offset_bottom = 7.0
+text = "cancel"
+label_settings = SubResource("LabelSettings_t4a08")
+
+[node name="left_click_icon" type="Sprite2D" parent="." unique_id=148821787]
+position = Vector2(245, 246)
+texture = ExtResource("15_k3jin")
+
+[node name="Label" type="Label" parent="left_click_icon" unique_id=54784065]
+offset_left = 6.9999995
+offset_top = -8.0
+offset_right = 47.0
+offset_bottom = 8.0
+text = "deploy"
+label_settings = SubResource("LabelSettings_2yfux")
 
 [connection signal="mouse_entered" from="hotbar/assault" to="." method="hotbar_mouse_entered"]
 [connection signal="mouse_exited" from="hotbar/assault" to="." method="hotbar_mouse_exited"]

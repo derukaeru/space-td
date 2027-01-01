@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bo1oiwracluf"]
 
 [ext_resource type="Texture2D" uid="uid://d4ke852qd3w61" path="res://src/assets/sprites/Soldiers/Assault-Class.png" id="1_edjsm"]
-[ext_resource type="Script" uid="uid://cv72in4d1s2jp" path="res://src/scenes/entities/soldiers/assault_soldier.gd" id="1_uwgb0"]
+[ext_resource type="Script" uid="uid://cv72in4d1s2jp" path="res://src/scenes/entities/soldiers/soldier.gd" id="1_uwgb0"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_idkgs"]
 atlas = ExtResource("1_edjsm")

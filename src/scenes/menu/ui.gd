@@ -8,6 +8,9 @@ class_name UI extends CanvasLayer
 
 @onready var energy_label: Label = $energy_label
 
+@onready var lc_icon: Sprite2D = $left_click_icon
+@onready var rc_icon: Sprite2D = $right_click_icon
+
 signal soldier_selected(index: int)
 var is_placing: bool = false
 
@@ -24,7 +27,7 @@ func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 
 func _input(event: InputEvent) -> void:
-	if event is InputEventMouseMotion and is_placing:
+	if event is InputEventMouseMotion:
 		var pos: Vector2 = event.position
 		placing_cursor.position = pos
 	
@@ -74,7 +77,13 @@ func hotbar_mouse_exited() -> void:
 func toggle_placing_mode(mode: bool = true) -> void:
 	is_placing = mode
 	if not is_placing:
+		lc_icon.hide()
+		rc_icon.hide()
+		
 		selection_icon.hide()
+	else:
+		lc_icon.show()
+		rc_icon.show()
 
 func change_energy(amt: int) -> void:
 	energy_label.text = str(amt)

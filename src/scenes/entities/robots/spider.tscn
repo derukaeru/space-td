@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dj7wlp6xoml1x"]
 
 [ext_resource type="Texture2D" uid="uid://dwtqaetomuvak" path="res://src/assets/sprites/Robots/Spider.png" id="1_nln3w"]
-[ext_resource type="Script" uid="uid://c8n5ae7hp54oj" path="res://src/scenes/entities/robots/spider.gd" id="1_v0hhm"]
+[ext_resource type="Script" uid="uid://cbiqrdguftq18" path="res://src/scenes/entities/robots/robot.gd" id="1_v0hhm"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_br6hf"]
 atlas = ExtResource("1_nln3w")
