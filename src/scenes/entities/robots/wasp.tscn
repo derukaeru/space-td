@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cwvgfhtyvoxwu"]
 
 [ext_resource type="Texture2D" uid="uid://cbbox7kw8o348" path="res://src/assets/sprites/Robots/Wasp.png" id="1_42ns2"]
+[ext_resource type="Script" uid="uid://drv3r1105pfap" path="res://src/scenes/entities/robots/wasp.gd" id="1_qf721"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qf721"]
 atlas = ExtResource("1_42ns2")
@@ -67,6 +68,7 @@ animations = [{
 }]
 
 [node name="wasp" type="Node2D" unique_id=2045968079]
+script = ExtResource("1_qf721")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=178741781]
 sprite_frames = SubResource("SpriteFrames_2yfux")

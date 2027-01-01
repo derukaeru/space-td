@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://dx057rucgs3a8"]
 
+[ext_resource type="Script" uid="uid://be7lou6k2iris" path="res://src/scenes/entities/soldiers/grenadier_soldier.gd" id="1_c7eks"]
 [ext_resource type="Texture2D" uid="uid://cxg8jv2yc50nb" path="res://src/assets/sprites/Soldiers/Grenadier-Class.png" id="1_w0ckg"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_c7eks"]
@@ -177,6 +178,7 @@ animations = [{
 size = Vector2(9, 8)
 
 [node name="grenadier_soldier" type="Node2D" unique_id=1995912497]
+script = ExtResource("1_c7eks")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=812406837]
 position = Vector2(0, -7)

@@ -33,6 +33,12 @@ window/stretch/mode="viewport"
 
 enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg")
 
+[global_group]
+
+soldiers=""
+robots=""
+leaders=""
+
 [gui]
 
 theme/custom_font="uid://dsxonh0rfa0m6"

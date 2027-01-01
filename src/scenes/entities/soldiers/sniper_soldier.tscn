@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://2gqf1h4bovys"]
 
+[ext_resource type="Script" uid="uid://xh7bsbwdihxu" path="res://src/scenes/entities/soldiers/sniper_soldier.gd" id="1_rl1ew"]
 [ext_resource type="Texture2D" uid="uid://b80ptk6ku8qxx" path="res://src/assets/sprites/Soldiers/Sniper-Class.png" id="1_wgaqm"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wgaqm"]
@@ -177,6 +178,7 @@ animations = [{
 size = Vector2(10, 8)
 
 [node name="sniper_soldier" type="Node2D" unique_id=539324018]
+script = ExtResource("1_rl1ew")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1001659877]
 position = Vector2(0, -7)

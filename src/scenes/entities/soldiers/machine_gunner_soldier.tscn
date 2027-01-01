@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://brquljqio05ox"]
 
+[ext_resource type="Script" uid="uid://cs0wv0v6uawks" path="res://src/scenes/entities/soldiers/machine_gunner_soldier.gd" id="1_iarmd"]
 [ext_resource type="Texture2D" uid="uid://cpxkwx4ggpo7t" path="res://src/assets/sprites/Soldiers/MachineGunner-Class.png" id="1_mx38e"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_iarmd"]
@@ -177,6 +178,7 @@ animations = [{
 size = Vector2(9, 10)
 
 [node name="machine_gunner_soldier" type="Node2D" unique_id=142653185]
+script = ExtResource("1_iarmd")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1682249432]
 position = Vector2(0, -7)

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ctyipfyp0mgbf"]
 
 [ext_resource type="Texture2D" uid="uid://61pi7myf3pb" path="res://src/assets/sprites/Soldiers/SquadLeader.png" id="1_udjie"]
+[ext_resource type="Script" uid="uid://dcgj0ctx1wmwq" path="res://src/scenes/entities/soldiers/squad_leader.gd" id="1_xkro5"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xkro5"]
 atlas = ExtResource("1_udjie")
@@ -177,6 +178,7 @@ animations = [{
 size = Vector2(10, 10)
 
 [node name="squad_leader" type="Node2D" unique_id=747660160]
+script = ExtResource("1_xkro5")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1374344553]
 position = Vector2(0, -7)
