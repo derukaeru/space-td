@@ -173,9 +173,19 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wgaqm"]
+size = Vector2(10, 8)
+
 [node name="sniper_soldier" type="Node2D" unique_id=539324018]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1001659877]
+position = Vector2(0, -7)
 sprite_frames = SubResource("SpriteFrames_2yfux")
 animation = &"throw"
 autoplay = "idle"
+
+[node name="Area2D" type="Area2D" parent="." unique_id=845613559]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1914022895]
+position = Vector2(0, -6)
+shape = SubResource("RectangleShape2D_wgaqm")

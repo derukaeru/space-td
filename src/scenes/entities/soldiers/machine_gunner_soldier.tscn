@@ -173,9 +173,19 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mx38e"]
+size = Vector2(9, 10)
+
 [node name="machine_gunner_soldier" type="Node2D" unique_id=142653185]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1682249432]
+position = Vector2(0, -7)
 sprite_frames = SubResource("SpriteFrames_2yfux")
 animation = &"dead"
 autoplay = "idle"
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1119648820]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=32768423]
+position = Vector2(-0.5, -7)
+shape = SubResource("RectangleShape2D_mx38e")

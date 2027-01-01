@@ -173,9 +173,19 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t4a08"]
+size = Vector2(10, 10)
+
 [node name="squad_leader" type="Node2D" unique_id=747660160]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1374344553]
+position = Vector2(0, -7)
 sprite_frames = SubResource("SpriteFrames_2yfux")
 animation = &"throw"
 autoplay = "idle"
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1144967820]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1731312529]
+position = Vector2(0, -7)
+shape = SubResource("RectangleShape2D_t4a08")

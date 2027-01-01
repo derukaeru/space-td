@@ -45,7 +45,18 @@ func change_cursor(to_cur: cursors) -> void:
 		cursor.texture = Registry.cursors[cursors.find_key(current_cursor)]
 		placing_cursor.hide()
 		cursor.show()
+
+func change_placing_cursor(a: bool = false) -> void:
+	var current_frame: int = placing_cursor.frame
+	var current_progress: float = placing_cursor.frame_progress
 	
+	if a:
+		placing_cursor.play("default")
+	else:
+		placing_cursor.play("wrong")
+	
+	placing_cursor.set_frame_and_progress(current_frame, current_progress)
+
 func select_soldier(button: TextureButton, index: int) -> void:
 	soldier_selected.emit(index)
 	selection_icon.position = button.position

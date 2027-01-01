@@ -173,9 +173,19 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w0ckg"]
+size = Vector2(9, 8)
+
 [node name="grenadier_soldier" type="Node2D" unique_id=1995912497]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=812406837]
+position = Vector2(0, -7)
 sprite_frames = SubResource("SpriteFrames_2yfux")
 animation = &"idle"
 autoplay = "idle"
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1876297398]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1642391930]
+position = Vector2(0.5, -6)
+shape = SubResource("RectangleShape2D_w0ckg")
