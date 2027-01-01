@@ -36,7 +36,7 @@ func _process(delta: float) -> void:
 		fire_timer = get_cooldown()
 
 func is_target_valid() -> bool:
-	return is_instance_valid(target) and in_range(target)
+	return is_instance_valid(target) and in_range(target) and target.health > 0.0
 
 func in_range(node: Robot) -> bool:
 	return global_position.distance_to(node.global_position) <= p_range

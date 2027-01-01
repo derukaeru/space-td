@@ -151,7 +151,8 @@ offset = Vector2(4, 4)
 script = ExtResource("13_a1n6i")
 
 [node name="right_click_icon" type="Sprite2D" parent="." unique_id=1087176882]
-position = Vector2(301, 247)
+visible = false
+position = Vector2(66, 247)
 texture = ExtResource("14_ku1ku")
 
 [node name="Label" type="Label" parent="right_click_icon" unique_id=688172869]
@@ -163,7 +164,8 @@ text = "cancel"
 label_settings = SubResource("LabelSettings_t4a08")
 
 [node name="left_click_icon" type="Sprite2D" parent="." unique_id=148821787]
-position = Vector2(245, 246)
+visible = false
+position = Vector2(10, 246)
 texture = ExtResource("15_k3jin")
 
 [node name="Label" type="Label" parent="left_click_icon" unique_id=54784065]

@@ -179,6 +179,12 @@ size = Vector2(9, 10)
 
 [node name="machine_gunner_soldier" type="Node2D" unique_id=142653185]
 script = ExtResource("1_iarmd")
+p_speed = 70.0
+p_range = 70.0
+p_damage = 2.5
+fire_rate = 0.1
+p_accuracy = 0.76
+max_health = 15.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1682249432]
 position = Vector2(0, -7)

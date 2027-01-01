@@ -85,5 +85,14 @@ func toggle_placing_mode(mode: bool = true) -> void:
 		lc_icon.show()
 		rc_icon.show()
 
-func change_energy(amt: int) -> void:
+func change_energy(amt: int, cost: int) -> void:
 	energy_label.text = str(amt)
+	var label: LabelParticle = LabelParticle.new()
+	add_child(label)
+	
+	label.text = "- " + str(cost)
+	label.label_settings = LabelSettings.new()
+	label.label_settings.outline_color = Color("000")
+	label.label_settings.outline_size = 4
+	
+	label.position = energy_label.position + Vector2(16, 0)

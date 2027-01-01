@@ -179,6 +179,11 @@ size = Vector2(10, 8)
 
 [node name="sniper_soldier" type="Node2D" unique_id=539324018]
 script = ExtResource("1_rl1ew")
+p_speed = 100.0
+p_range = 140.0
+p_damage = 10.0
+fire_rate = 3.0
+p_accuracy = 0.98
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1001659877]
 position = Vector2(0, -7)
