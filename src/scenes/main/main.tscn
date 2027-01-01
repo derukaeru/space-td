@@ -243,6 +243,9 @@ sources/0 = SubResource("TileSetAtlasSource_45uaa")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3q0a4"]
 size = Vector2(22, 16)
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_2yfux"]
+radius = 67.0
+
 [sub_resource type="Animation" id="Animation_3q0a4"]
 resource_name = "intro"
 
@@ -250,9 +253,6 @@ resource_name = "intro"
 _data = {
 &"intro": SubResource("Animation_3q0a4")
 }
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_2yfux"]
-radius = 67.0
 
 [node name="main" type="Node2D" unique_id=1161887848]
 script = ExtResource("1_hsw67")
@@ -272,6 +272,13 @@ texture = ExtResource("6_3q0a4")
 region_enabled = true
 region_rect = Rect2(32, 128, 32, 32)
 
+[node name="placeable" type="Area2D" parent="." unique_id=1985107728]
+position = Vector2(168, 120)
+script = ExtResource("7_cx4eu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="placeable" unique_id=1668790852]
+shape = SubResource("CircleShape2D_2yfux")
+
 [node name="soldiers" type="Node2D" parent="." unique_id=1832574835]
 y_sort_enabled = true
 
@@ -290,13 +297,6 @@ position = Vector2(176, 128)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1068364359]
 libraries/ = SubResource("AnimationLibrary_cx4eu")
-
-[node name="placeable" type="Area2D" parent="." unique_id=1985107728]
-position = Vector2(168, 120)
-script = ExtResource("7_cx4eu")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="placeable" unique_id=1668790852]
-shape = SubResource("CircleShape2D_2yfux")
 
 [connection signal="mouse_entered" from="core" to="." method="_on_core_mouse_entered"]
 [connection signal="mouse_exited" from="core" to="." method="_on_core_mouse_exited"]

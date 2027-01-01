@@ -15,6 +15,8 @@
 [ext_resource type="Script" uid="uid://boalwcox5mpan" path="res://src/scenes/menu/cursor.gd" id="13_a1n6i"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_mwj2b"]
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_e0xvt"]
 atlas = ExtResource("2_atyx7")

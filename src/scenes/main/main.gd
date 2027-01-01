@@ -18,7 +18,9 @@ enum soldiers {
 var selected_soldier: soldiers
 var is_placing: bool = false
 var can_place: bool = false
+
 var energy: int = 100
+var energy_costs: Array[int] = [50, 150, 300, 250, 250]
 
 enum robots {
 	hornet,
@@ -66,7 +68,11 @@ func add_soldier() -> void:
 func toggle_placing_mode(a: bool = true) -> void:
 	is_placing = a
 	ui.toggle_placing_mode(a)
-	placeable_area.drawing = a
+	
+	if a:
+		placeable_area.open()
+	else:
+		placeable_area.close()
 
 func set_place_permission(a: bool = false) -> void:
 	if is_placing:
