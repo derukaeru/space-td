@@ -2,6 +2,11 @@
 
 [ext_resource type="Script" uid="uid://doy6djl1mkqw4" path="res://src/scenes/entities/robots/hornet.gd" id="1_hxwbn"]
 [ext_resource type="Texture2D" uid="uid://f8kvt2x5o0mx" path="res://src/assets/sprites/Robots/Hornet.png" id="1_y21qb"]
+[ext_resource type="Texture2D" uid="uid://dwtqaetomuvak" path="res://src/assets/sprites/Robots/Spider.png" id="2_r23fe"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7p6ws"]
+atlas = ExtResource("2_r23fe")
+region = Rect2(0, 64, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8r7yx"]
 atlas = ExtResource("1_y21qb")
@@ -71,6 +76,14 @@ region = Rect2(168, 0, 24, 24)
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_7p6ws")
+}],
+"loop": 1,
+"name": &"dead",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_8r7yx")
 }, {
 "duration": 1.0,
@@ -128,11 +141,17 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="hornet" type="Node2D" unique_id=2002675290]
+[sub_resource type="CircleShape2D" id="CircleShape2D_2yfux"]
+radius = 8.0
+
+[node name="hornet" type="Area2D" unique_id=1834782267]
 script = ExtResource("1_hxwbn")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2132307027]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=26529958]
 sprite_frames = SubResource("SpriteFrames_2yfux")
-animation = &"fire"
+animation = &"dead"
 autoplay = "idle"
-frame_progress = 0.8351739
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1160890192]
+position = Vector2(0, -3)
+shape = SubResource("CircleShape2D_2yfux")

@@ -2,6 +2,11 @@
 
 [ext_resource type="Texture2D" uid="uid://cbbox7kw8o348" path="res://src/assets/sprites/Robots/Wasp.png" id="1_42ns2"]
 [ext_resource type="Script" uid="uid://drv3r1105pfap" path="res://src/scenes/entities/robots/wasp.gd" id="1_qf721"]
+[ext_resource type="Texture2D" uid="uid://dwtqaetomuvak" path="res://src/assets/sprites/Robots/Spider.png" id="2_xnil3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xd3ck"]
+atlas = ExtResource("2_xnil3")
+region = Rect2(0, 64, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qf721"]
 atlas = ExtResource("1_42ns2")
@@ -39,6 +44,14 @@ region = Rect2(112, 0, 16, 16)
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_xd3ck")
+}],
+"loop": 1,
+"name": &"dead",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_qf721")
 }, {
 "duration": 1.0,
@@ -67,11 +80,17 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="wasp" type="Node2D" unique_id=2045968079]
+[sub_resource type="CircleShape2D" id="CircleShape2D_2yfux"]
+radius = 6.0
+
+[node name="wasp" type="Area2D" unique_id=292224588]
 script = ExtResource("1_qf721")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=178741781]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=199198348]
 sprite_frames = SubResource("SpriteFrames_2yfux")
-animation = &"idle"
+animation = &"dead"
 autoplay = "idle"
-frame_progress = 0.015027219
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=804115896]
+position = Vector2(-1, -3)
+shape = SubResource("CircleShape2D_2yfux")

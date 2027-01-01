@@ -1,7 +1,10 @@
 [gd_scene format=3 uid="uid://dj7wlp6xoml1x"]
 
 [ext_resource type="Texture2D" uid="uid://dwtqaetomuvak" path="res://src/assets/sprites/Robots/Spider.png" id="1_nln3w"]
-[ext_resource type="Script" uid="uid://cbiqrdguftq18" path="res://src/scenes/entities/robots/robot.gd" id="1_v0hhm"]
+[ext_resource type="Script" uid="uid://ci1j07pcngobb" path="res://src/scenes/entities/robots/spider.gd" id="1_v0hhm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2yfux"]
+size = Vector2(16, 15)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_br6hf"]
 atlas = ExtResource("1_nln3w")
@@ -129,10 +132,14 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="spider" type="Node2D" unique_id=26366962]
+[node name="spider" type="Area2D" unique_id=1073744129]
 script = ExtResource("1_v0hhm")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1157665291]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1140607830]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_2yfux")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=667547085]
 sprite_frames = SubResource("SpriteFrames_2yfux")
 animation = &"fire"
 autoplay = "idle"

@@ -70,6 +70,9 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_t4a08"]
+radius = 37.01351
+
 [node name="grenade" type="Area2D" unique_id=1240074061]
 script = ExtResource("1_criw8")
 
@@ -80,3 +83,8 @@ shape = SubResource("CircleShape2D_2yfux")
 sprite_frames = SubResource("SpriteFrames_2yfux")
 autoplay = "default"
 frame_progress = 0.16454318
+
+[node name="Area2D" type="Area2D" parent="." unique_id=70401998]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=260462617]
+shape = SubResource("CircleShape2D_t4a08")

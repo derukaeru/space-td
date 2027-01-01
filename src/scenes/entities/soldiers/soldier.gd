@@ -11,6 +11,7 @@ enum projectiles {
 @export var projectile: projectiles = projectiles.bullet
 @export var p_speed: float = 5.0
 @export var p_range: float = 10.0
+@export var p_damage: float = 2.0
 @export var fire_rate: float = 0.5
 @export_range(0.0, 1.0) var p_accuracy: float = 0.8
 @export var max_health: float = 10.0
@@ -25,8 +26,14 @@ func _ready() -> void:
 	health = max_health
 	add_to_group("soldiers")
 
-func _process(_delta: float) -> void:
-	pass
+func _process(delta: float) -> void:
+	fire_timer = max(fire_timer - delta, 0.0)
+	if not is_target_valid():
+		target = find_target()
+	if target and fire_timer == 0.0:
+		sprite.flip_h = target.global_position.x < global_position.x
+		shoot()
+		fire_timer = get_cooldown()
 
 func is_target_valid() -> bool:
 	return is_instance_valid(target) and in_range(target)
@@ -39,9 +46,10 @@ func find_target() -> Robot:
 	var best_dist: float = p_range
 	for robot: Robot in get_tree().get_nodes_in_group("robots"):
 		var d: float = global_position.distance_to(robot.global_position)
-		if d <= best_dist:
+		if d <= best_dist and robot.health > 0.0:
 			best = robot
 			best_dist = d
+	
 	return best
 
 func get_cooldown() -> float:
@@ -59,13 +67,34 @@ func get_leader() -> SquadLeader:
 	return null
 
 func shoot() -> void:
-	pass
+	match projectile:
+		projectiles.bullet:
+			fire_bullet()
+		projectiles.grenade:
+			throw_grenade()
 
 func fire_bullet() -> void:
-	pass
+	var spread: float = (1.0 - get_accuracy()) * 0.5
+	var b: Bullet = bullet.instantiate()
+	
+	b.dir = global_position.direction_to(target.global_position).rotated(randf_range(-spread, spread))
+	b.speed = p_speed
+	b.max_distance = p_range
+	b.damage = p_damage
+	
+	get_tree().current_scene.add_child(b)
+	b.global_position = global_position
 
 func throw_grenade() -> void:
-	pass
+	var g: Grenade = grenade.instantiate()
+	var error: float = (1.0 - get_accuracy()) * 60.0
+	
+	g.destination = target.global_position + Vector2.from_angle(randf() * TAU) * randf() * error
+	g.speed = p_speed
+	g.damage = p_damage
+	
+	get_tree().current_scene.add_child(g)
+	g.global_position = global_position
 
 func take_damage(amt: float) -> void:
 	health -= amt

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c7onbcdwlr6qo"]
 
 [ext_resource type="Texture2D" uid="uid://di7rraym7uk3e" path="res://src/assets/sprites/Robots/Scarab.png" id="1_nmliw"]
+[ext_resource type="Script" uid="uid://bh1jw7irfd3ad" path="res://src/scenes/entities/robots/scarab.gd" id="1_q8mf6"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ln82f"]
 atlas = ExtResource("1_nmliw")
@@ -128,9 +129,17 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="scarab" type="Node2D" unique_id=647703423]
+[sub_resource type="CircleShape2D" id="CircleShape2D_2yfux"]
+radius = 6.0827627
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=843657016]
+[node name="scarab" type="Area2D" unique_id=1509900781]
+script = ExtResource("1_q8mf6")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=813845410]
 sprite_frames = SubResource("SpriteFrames_2yfux")
-animation = &"dead"
+animation = &"idle"
 autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2131674627]
+position = Vector2(1, 0)
+shape = SubResource("CircleShape2D_2yfux")
