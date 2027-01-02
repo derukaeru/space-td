@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://d4ke852qd3w61" path="res://src/assets/sprites/Soldiers/Assault-Class.png" id="1_edjsm"]
 [ext_resource type="Script" uid="uid://cv72in4d1s2jp" path="res://src/scenes/entities/soldiers/soldier.gd" id="1_uwgb0"]
+[ext_resource type="Texture2D" uid="uid://wivhrvq67rbd" path="res://src/assets/sprites/Effects/muzzle-flashes.png" id="3_foekf"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_idkgs"]
 atlas = ExtResource("1_edjsm")
@@ -181,6 +182,18 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_1168h"]
+particles_animation = true
+particles_anim_h_frames = 4
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_2yfux"]
+particle_flag_disable_z = true
+gravity = Vector3(0, 0, 0)
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xrvr1"]
 size = Vector2(10, 8)
 
@@ -197,11 +210,21 @@ animation = &"throw"
 autoplay = "idle"
 frame_progress = 0.9697795
 
+[node name="bullet_spawn" type="Marker2D" parent="AnimatedSprite2D" unique_id=943244335]
+position = Vector2(7, 0)
+
+[node name="shoot_particle" type="GPUParticles2D" parent="AnimatedSprite2D/bullet_spawn" unique_id=1072261770]
+material = SubResource("CanvasItemMaterial_1168h")
+position = Vector2(3, 0)
+emitting = false
+amount = 1
+texture = ExtResource("3_foekf")
+lifetime = 0.4
+one_shot = true
+process_material = SubResource("ParticleProcessMaterial_2yfux")
+
 [node name="Area2D" type="Area2D" parent="." unique_id=1743207011]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1104769441]
 position = Vector2(0, -6)
 shape = SubResource("RectangleShape2D_xrvr1")
-
-[node name="bullet_spawn" type="Marker2D" parent="." unique_id=943244335]
-position = Vector2(7, -8)

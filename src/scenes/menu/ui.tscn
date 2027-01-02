@@ -16,6 +16,10 @@
 [ext_resource type="Texture2D" uid="uid://dvcliaolnxbsv" path="res://src/assets/sprites/UI/right_mouse.png" id="14_ku1ku"]
 [ext_resource type="Texture2D" uid="uid://c8k3vagevyvua" path="res://src/assets/sprites/UI/left_mouse.png" id="15_k3jin"]
 
+[sub_resource type="LabelSettings" id="LabelSettings_ku1ku"]
+outline_size = 2
+outline_color = Color(0, 0, 0, 1)
+
 [sub_resource type="LabelSettings" id="LabelSettings_mwj2b"]
 outline_size = 4
 outline_color = Color(0, 0, 0, 1)
@@ -84,12 +88,40 @@ offset_right = 32.0
 offset_bottom = 32.0
 texture_normal = ExtResource("2_1pr1v")
 
+[node name="energy_icon" type="Sprite2D" parent="hotbar/assault" unique_id=821512033]
+position = Vector2(6, 40)
+texture = ExtResource("11_4lf1x")
+region_enabled = true
+region_rect = Rect2(32, 16, 16, 16)
+
+[node name="Label" type="Label" parent="hotbar/assault/energy_icon" unique_id=621937157]
+offset_left = 8.0
+offset_top = -8.0
+offset_right = 22.0
+offset_bottom = 8.0
+text = "50"
+label_settings = SubResource("LabelSettings_ku1ku")
+
 [node name="grenadier" type="TextureButton" parent="hotbar" unique_id=1571713118]
 layout_mode = 0
 offset_left = 36.0
 offset_right = 68.0
 offset_bottom = 32.0
 texture_normal = ExtResource("3_0btli")
+
+[node name="energy_icon" type="Sprite2D" parent="hotbar/grenadier" unique_id=1274286331]
+position = Vector2(5, 40)
+texture = ExtResource("11_4lf1x")
+region_enabled = true
+region_rect = Rect2(32, 16, 16, 16)
+
+[node name="Label" type="Label" parent="hotbar/grenadier/energy_icon" unique_id=241411494]
+offset_left = 7.0
+offset_top = -7.0
+offset_right = 26.0
+offset_bottom = 9.0
+text = "150"
+label_settings = SubResource("LabelSettings_ku1ku")
 
 [node name="squad_leader" type="TextureButton" parent="hotbar" unique_id=166762694]
 layout_mode = 0
@@ -98,6 +130,20 @@ offset_right = 104.0
 offset_bottom = 32.0
 texture_normal = ExtResource("4_cmgn6")
 
+[node name="energy_icon" type="Sprite2D" parent="hotbar/squad_leader" unique_id=1025978385]
+position = Vector2(5, 40)
+texture = ExtResource("11_4lf1x")
+region_enabled = true
+region_rect = Rect2(32, 16, 16, 16)
+
+[node name="Label" type="Label" parent="hotbar/squad_leader/energy_icon" unique_id=203072032]
+offset_left = 6.0
+offset_top = -7.0
+offset_right = 27.0
+offset_bottom = 9.0
+text = "300"
+label_settings = SubResource("LabelSettings_ku1ku")
+
 [node name="sniper" type="TextureButton" parent="hotbar" unique_id=2116533088]
 layout_mode = 0
 offset_left = 108.0
@@ -105,12 +151,40 @@ offset_right = 140.0
 offset_bottom = 32.0
 texture_normal = ExtResource("5_6a2fg")
 
+[node name="energy_icon" type="Sprite2D" parent="hotbar/sniper" unique_id=1605574020]
+position = Vector2(5, 40)
+texture = ExtResource("11_4lf1x")
+region_enabled = true
+region_rect = Rect2(32, 16, 16, 16)
+
+[node name="Label" type="Label" parent="hotbar/sniper/energy_icon" unique_id=605554089]
+offset_left = 6.0
+offset_top = -7.0
+offset_right = 27.0
+offset_bottom = 9.0
+text = "250"
+label_settings = SubResource("LabelSettings_ku1ku")
+
 [node name="machine_gunner" type="TextureButton" parent="hotbar" unique_id=1378029716]
 layout_mode = 0
 offset_left = 144.0
 offset_right = 176.0
 offset_bottom = 32.0
 texture_normal = ExtResource("6_q5owr")
+
+[node name="energy_icon" type="Sprite2D" parent="hotbar/machine_gunner" unique_id=856611391]
+position = Vector2(5, 40)
+texture = ExtResource("11_4lf1x")
+region_enabled = true
+region_rect = Rect2(32, 16, 16, 16)
+
+[node name="Label" type="Label" parent="hotbar/machine_gunner/energy_icon" unique_id=1810003355]
+offset_left = 6.0
+offset_top = -7.0
+offset_right = 27.0
+offset_bottom = 9.0
+text = "250"
+label_settings = SubResource("LabelSettings_ku1ku")
 
 [node name="selection_icon" type="TextureRect" parent="hotbar" unique_id=789178668]
 visible = false

@@ -88,7 +88,7 @@ script = ExtResource("1_qf721")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=199198348]
 sprite_frames = SubResource("SpriteFrames_2yfux")
-animation = &"dead"
+animation = &"idle"
 autoplay = "idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=804115896]

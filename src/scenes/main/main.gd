@@ -20,7 +20,7 @@ var is_placing: bool = false
 var can_place: bool = false
 
 const place_offset := Vector2(0.0, 4.0)
-const min_space: float = 16.0
+const min_space: float = 8.0
 
 var energy: int = 1000
 var energy_costs: Array[int] = [50, 150, 300, 250, 250]
@@ -63,7 +63,7 @@ func summon_wave() -> void:
 	pass
 
 func get_place_position() -> Vector2:
-	return get_global_mouse_position() + place_offset
+	return get_global_mouse_position()
 
 func is_spot_free(pos: Vector2) -> bool:
 	for soldier: Node2D in soldiers_container.get_children():

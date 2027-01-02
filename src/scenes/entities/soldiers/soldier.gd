@@ -1,6 +1,8 @@
 class_name Soldier extends Node2D
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var bullet_spawn: Marker2D = $AnimatedSprite2D/bullet_spawn
+@onready var shoot_particle: GPUParticles2D = $AnimatedSprite2D/bullet_spawn/shoot_particle
 
 enum projectiles {
 	none,
@@ -30,10 +32,13 @@ func _process(delta: float) -> void:
 	fire_timer = max(fire_timer - delta, 0.0)
 	if not is_target_valid():
 		target = find_target()
-	if target and fire_timer == 0.0:
-		sprite.flip_h = target.global_position.x < global_position.x
-		shoot()
-		fire_timer = get_cooldown()
+	if target:
+		var facing_left: bool = target.global_position.x < global_position.x
+		sprite.scale.x = -1.0 if facing_left else 1.0
+		
+		if fire_timer == 0.0:
+			shoot()
+			fire_timer = get_cooldown()
 
 func is_target_valid() -> bool:
 	return is_instance_valid(target) and in_range(target) and target.health > 0.0
@@ -83,7 +88,8 @@ func fire_bullet() -> void:
 	b.damage = p_damage
 	
 	get_tree().current_scene.add_child(b)
-	b.global_position = global_position
+	b.global_position = bullet_spawn.global_position
+	shoot_particle.emitting = true
 
 func throw_grenade() -> void:
 	var g: Grenade = grenade.instantiate()
@@ -94,7 +100,7 @@ func throw_grenade() -> void:
 	g.damage = p_damage
 	
 	get_tree().current_scene.add_child(g)
-	g.global_position = global_position
+	g.global_position = bullet_spawn.global_position
 
 func take_damage(amt: float) -> void:
 	health -= amt

@@ -13,6 +13,7 @@ var UID: Dictionary = {
 	
 	"bullet": "uid://ci4fryoq33fso",
 	"grenade": "uid://bxi8udbqbadrg",
+	"robot_bullet": "uid://c3s0jbu38m7ed",
 }
 
 var cursors: Dictionary = {

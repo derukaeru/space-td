@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://u73lav8b5k16" path="res://src/scenes/main/main.gd" id="1_hsw67"]
 [ext_resource type="Texture2D" uid="uid://b3t4bxb7rdj5" path="res://src/assets/sprites/Tileset/tileset_arranged.png" id="2_4rfip"]
+[ext_resource type="PackedScene" uid="uid://cwvgfhtyvoxwu" path="res://src/scenes/entities/robots/wasp.tscn" id="5_3q0a4"]
 [ext_resource type="PackedScene" uid="uid://br72g4rb4ldfv" path="res://src/scenes/menu/ui.tscn" id="5_fub2y"]
 [ext_resource type="Texture2D" uid="uid://cjudtssynpqk0" path="res://src/assets/sprites/Obstacles and Objects/obstacles-and-objects.png" id="6_3q0a4"]
 [ext_resource type="Script" uid="uid://bhvvnoygubvnp" path="res://src/scenes/main/placeable.gd" id="7_cx4eu"]
@@ -281,6 +282,45 @@ shape = SubResource("CircleShape2D_2yfux")
 y_sort_enabled = true
 
 [node name="robots" type="Node2D" parent="." unique_id=792393227]
+
+[node name="wasp" parent="robots" unique_id=292224588 instance=ExtResource("5_3q0a4")]
+position = Vector2(168, 196)
+
+[node name="wasp2" parent="robots" unique_id=1342615244 instance=ExtResource("5_3q0a4")]
+position = Vector2(206, 195)
+
+[node name="wasp3" parent="robots" unique_id=1723257039 instance=ExtResource("5_3q0a4")]
+position = Vector2(116, 190)
+
+[node name="wasp4" parent="robots" unique_id=1129792199 instance=ExtResource("5_3q0a4")]
+position = Vector2(129, 208)
+
+[node name="wasp5" parent="robots" unique_id=660978310 instance=ExtResource("5_3q0a4")]
+position = Vector2(168, 228)
+
+[node name="wasp6" parent="robots" unique_id=1096214510 instance=ExtResource("5_3q0a4")]
+position = Vector2(191, 213)
+
+[node name="wasp7" parent="robots" unique_id=1635746558 instance=ExtResource("5_3q0a4")]
+position = Vector2(151, 223)
+
+[node name="wasp8" parent="robots" unique_id=2066816896 instance=ExtResource("5_3q0a4")]
+position = Vector2(148, 193)
+
+[node name="wasp9" parent="robots" unique_id=733668785 instance=ExtResource("5_3q0a4")]
+position = Vector2(165, 210)
+
+[node name="wasp10" parent="robots" unique_id=644906590 instance=ExtResource("5_3q0a4")]
+position = Vector2(99, 173)
+
+[node name="wasp11" parent="robots" unique_id=2003474075 instance=ExtResource("5_3q0a4")]
+position = Vector2(102, 198)
+
+[node name="wasp12" parent="robots" unique_id=1175517938 instance=ExtResource("5_3q0a4")]
+position = Vector2(116, 228)
+
+[node name="wasp13" parent="robots" unique_id=2041087390 instance=ExtResource("5_3q0a4")]
+position = Vector2(144, 237)
 
 [node name="ui" parent="." unique_id=1288123487 instance=ExtResource("5_fub2y")]
 

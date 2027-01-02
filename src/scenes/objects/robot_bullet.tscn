@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://c3s0jbu38m7ed"]
+
+[ext_resource type="Texture2D" uid="uid://cq4sxevbf2lmj" path="res://src/assets/sprites/Projectiles/bullets+plasma.png" id="1_fvu6b"]
+[ext_resource type="Script" uid="uid://capbwy3w5dyy5" path="res://src/scenes/objects/robot_bullet.gd" id="1_y1ray"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_v3ya7"]
+radius = 2.236068
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y1ray"]
+atlas = ExtResource("1_fvu6b")
+region = Rect2(8, 0, 8, 8)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2yfux"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y1ray")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="robot_bullet" type="Area2D" unique_id=1631990351]
+script = ExtResource("1_y1ray")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1014282734]
+shape = SubResource("CircleShape2D_v3ya7")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=79537817]
+sprite_frames = SubResource("SpriteFrames_2yfux")
+autoplay = "default"

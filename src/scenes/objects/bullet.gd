@@ -20,6 +20,7 @@ func _process(delta: float) -> void:
 
 func hit(coll: Node) -> void:
 	if coll is not Robot: return
+	if coll.health <= 0.0: return
 	
 	coll.take_damage(damage)
 	queue_free()
